@@ -1,0 +1,30 @@
+/* Modo resumido das telas (js/resumo-telas.js): o que fica de fora e a faixa que diz isso */
+[data-rt-oculto] { display: none !important; }
+.rt-faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--borda); background: var(--sup-2, var(--cartao)); font-size: 13px; color: var(--texto); }
+.rt-faixa > .ti { font-size: 18px; color: var(--primaria); flex: none; }
+.rt-faixa p { margin: 0; flex: 1 1 260px; min-width: 0; line-height: 1.4; }
+.rt-acoes { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.rt-acoes .btn-sec { min-height: 36px; display: inline-flex; align-items: center; text-decoration: none; }
+@media (max-width: 520px) {
+  .rt-acoes { width: 100%; }
+  .rt-acoes > * { flex: 1 1 0; justify-content: center; min-height: 44px; }
+}
+
+/* Na tela "Jeito de usar" (js/tela-jeito.js): quanto mostrar e os blocos de cada tela no resumido */
+.jt-detalhes { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.jt-detalhes .jt-modo[disabled] { cursor: not-allowed; opacity: 0.75; }
+.jt-trava { margin: 0 0 10px; }
+.jt-rt { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.jt-rt .jt-rot small { display: block; font-weight: 400; color: var(--suave); }
+.jt-rt-tela { border: 1px solid var(--borda); border-radius: 10px; background: var(--cartao); }
+.jt-rt-tela summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+.jt-rt-tela summary small { color: var(--suave); }
+.jt-rt-tela .jt-chaves { padding: 0 12px 12px; }
+
+/* Bloco escondido numa grade de dois: o que sobra ocupa a linha inteira */
+.sec-grade:has(> [data-rt-oculto]) { grid-template-columns: minmax(0, 1fr); }
+.desemp-grade:has(> [data-rt-oculto]) { grid-template-columns: minmax(0, 1fr); }
+
+/* No resumido, o topo do painel fica com um número só: o do botão Alertas ("N precisam de você").
+   A faixa de números volta se um deles estiver filtrando o mapa (para poder tirar o filtro). */
+html[data-detalhe="resumido"] #kpis:not(:has(.ativo)) { display: none; }
