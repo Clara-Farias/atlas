@@ -1,0 +1,67 @@
+/* Portal do Cidadão 2, fase 2: carta de serviços, agendar, creche, IPTU e agenda (js/portal-servicos.js, classes ps-).
+   Usa os tokens de css/cidadao.css (claro e noturno). Alvos de 44 px; uma coluna no celular. */
+
+/* agenda de eventos (seção da página) */
+.ps-eventos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .ps-eventos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ps-evento { gap: 6px; }
+.ps-evento h3 { font-size: 18px; color: var(--titulo); }
+.ps-evento h3 small { font-size: 13px; font-weight: 600; color: var(--ouro-texto); margin-left: 4px; }
+.ps-evento p { display: flex; gap: 6px; align-items: flex-start; }
+.ps-evento-quando { color: var(--suave); font-size: 14px; flex-wrap: wrap; }
+.ps-agora { display: inline-flex; align-items: center; gap: 4px; color: var(--ok); font-weight: 700; margin-right: 6px; }
+.ps-dica { font-size: 14px; color: var(--suave); background: var(--sup-2); border-radius: var(--raio-p); padding: 8px 10px; }
+
+/* carta de serviços */
+.ps-carta .p-servico small { display: block; font-weight: 500; color: var(--suave); font-size: 13px; }
+.ps-ficha { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; }
+@media (min-width: 720px) { .ps-ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ps-ficha div { background: var(--sup-2); border-radius: var(--raio-p); padding: 10px 12px; }
+.ps-ficha dt { font-size: 13px; color: var(--suave); }
+.ps-ficha dd { margin: 2px 0 0; font-weight: 600; color: var(--texto); }
+.ps-ficha ul { margin: 0; padding-left: 18px; }
+.ps-entrar p { display: flex; gap: 8px; align-items: flex-start; }
+
+/* agendar */
+.ps-escolha { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ps-escolha legend { font-weight: 700; color: var(--titulo); margin-bottom: 6px; }
+.ps-opcoes { display: flex; flex-direction: column; gap: 8px; }
+.ps-opcoes .po-tipo span span { display: flex; flex-direction: column; align-items: flex-start; border: 0; background: none; padding: 0; min-height: 0; box-shadow: none; font-weight: 600; }
+.ps-opcoes .po-tipo input:checked + span span { background: none; box-shadow: none; }
+.ps-opcoes small { font-weight: 500; color: var(--suave); }
+.ps-dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ps-horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.ps-dia input, .ps-hora input { position: absolute; opacity: 0; }
+.ps-dia span, .ps-hora span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 6px; border: 1px solid var(--borda); border-radius: var(--r-m); background: var(--sup-2); cursor: pointer; text-align: center; }
+.ps-hora span { min-height: 44px; font-weight: 700; }
+.ps-dia small { color: var(--suave); font-size: 12px; }
+.ps-dia input:checked + span, .ps-hora input:checked + span { border-color: var(--primaria); background: var(--ouro-fundo); box-shadow: 0 0 0 1px var(--primaria) inset; }
+.ps-dia input:focus-visible + span, .ps-hora input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
+.ps-dia.cheio span, .ps-hora.cheio span { opacity: 0.45; cursor: not-allowed; text-decoration: line-through; }
+.ps-ag p { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ps-ag-quando { font-size: 18px; color: var(--titulo); }
+.ps-docs { font-size: 14px; color: var(--suave); }
+
+/* creche */
+.ps-posicao { display: flex; align-items: center; gap: 12px; }
+.ps-posicao b { font-family: var(--fonte-titulo); font-size: 40px; font-weight: 500; letter-spacing: -0.04em; color: var(--titulo); }
+.ps-posicao span { display: flex; flex-direction: column; font-weight: 600; }
+.ps-posicao small { font-weight: 500; color: var(--suave); }
+
+/* matrícula */
+.ps-matricula .ps-mt-sit { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ps-mt-passos { margin: 0 0 10px; padding-left: 22px; display: grid; gap: 6px; font-size: 15px; }
+.ps-mt-passos li::marker { font-weight: 700; color: var(--primaria); }
+.ps-mt-creche { display: grid; gap: 10px; justify-items: start; padding: 12px 14px; border-radius: var(--r-m); background: var(--sup-2); margin: 8px 0; }
+.ps-mt-creche p { margin: 0; display: flex; gap: 8px; align-items: flex-start; }
+.ps-escolha legend small { font-weight: 500; color: var(--suave); }
+.pc-form .ps-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; font-weight: 500; line-height: 1.4; }
+.pc-form .ps-check input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: var(--primaria); }
+.pc-form .p-campo select { max-width: 100%; }
+
+/* IPTU */
+.ps-cotas { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ps-cotas th, .ps-cotas td { padding: 8px 4px; border-bottom: 1px solid var(--borda); text-align: left; }
+.ps-cotas tr.atrasada td { color: var(--urgente); font-weight: 700; }
+.ps-cotas tr.paga td { color: var(--suave); }
+.ps-atraso { color: var(--urgente); }
